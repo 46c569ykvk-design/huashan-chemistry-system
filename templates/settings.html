@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>系统设置</h1></div>
+<section class="panel">
+    <form method="post" class="row g-3">
+        {% for s in settings %}
+        <div class="col-md-4">
+            <label class="form-label">{{ s.description }}</label>
+            <input class="form-control" name="{{ s.setting_key }}" value="{{ s.setting_value }}" {% if current_user.role != 'admin' %}readonly{% endif %}>
+            <div class="form-text">{{ s.setting_key }}</div>
+        </div>
+        {% endfor %}
+        {% if current_user.role == 'admin' %}<div class="col-12"><button class="btn btn-primary">保存系统设置</button></div>{% endif %}
+    </form>
+</section>
+<section class="panel mt-3">
+    <div class="panel-title">修改当前账号密码</div>
+    <form method="post" action="{{ url_for('change_password') }}" class="row g-3">
+        <div class="col-md-4"><label class="form-label">原密码</label><input class="form-control" type="password" name="old_password" required></div>
+        <div class="col-md-4"><label class="form-label">新密码</label><input class="form-control" type="password" name="new_password" required></div>
+        <div class="col-md-4 d-flex align-items-end"><button class="btn btn-outline-primary">修改密码</button></div>
+    </form>
+</section>
+{% endblock %}

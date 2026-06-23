@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-shell">
+    <section class="auth-panel">
+        <div class="brand-mark">花山岩画 · 化学探究</div>
+        <h1>{{ system_name }}</h1>
+        <div class="alert alert-warning mt-3 mb-0">
+            公网部署后请立即修改默认管理员、教师和学生账号密码。
+        </div>
+        <form method="post" class="mt-4">
+            <label class="form-label">用户名</label>
+            <input class="form-control" name="username" required autofocus>
+            <label class="form-label mt-3">密码</label>
+            <input class="form-control" type="password" name="password" required>
+            <button class="btn btn-primary w-100 mt-4">登录</button>
+            <div class="mt-3 text-center"><a href="{{ url_for('register') }}">注册学生账号</a></div>
+        </form>
+    </section>
+</div>
+{% endblock %}

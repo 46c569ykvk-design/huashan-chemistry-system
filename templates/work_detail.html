@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head">
+    <h1>{{ item.title }}</h1>
+    <div class="actions">{% if current_user.role in ['admin','teacher'] %}<a class="btn btn-primary" href="{{ url_for('work_review', item_id=item.id) }}">评价作品</a>{% endif %}<a class="btn btn-outline-primary" href="{{ url_for('work_edit', item_id=item.id) }}">编辑</a></div>
+</div>
+<section class="panel detail">
+    <div class="detail-grid"><span>作品类型</span><strong>{{ item.work_type }}</strong><span>学生</span><strong>{{ item.student.real_name }}</strong><span>实验小组</span><strong>{{ item.group_name or '-' }}</strong><span>关联任务</span><strong>{{ item.task.title if item.task else '-' }}</strong><span>教师评分</span><strong>{{ item.score or '待评价' }}</strong><span>优秀展示</span><strong>{{ '是' if item.is_showcase else '否' }}</strong></div>
+    <hr>
+    <h2>作品说明</h2><p class="pre-line">{{ item.description }}</p>
+    <h2>教师评语</h2><p class="pre-line">{{ item.teacher_comment or '暂无评语' }}</p>
+    {% if item.file_path and item.file_path.lower().endswith(('.png','.jpg','.jpeg','.gif','.webp')) %}<img class="preview-image" src="{{ url_for('uploaded_file', filename=item.file_path) }}" alt="作品预览">{% elif item.file_path %}<a class="btn btn-outline-primary" href="{{ url_for('uploaded_file', filename=item.file_path) }}">查看附件</a>{% endif %}
+    <div class="panel-title mt-4">评价维度得分</div>
+    <table class="table"><thead><tr><th>维度</th><th>得分</th><th>评语</th></tr></thead><tbody>{% for s in scores %}<tr><td>{{ s.rubric.dimension }}</td><td>{{ s.score }}/{{ s.rubric.max_score }}</td><td>{{ s.comment }}</td></tr>{% else %}<tr><td colspan="3">暂无维度评价。</td></tr>{% endfor %}</tbody></table>
+    <form method="post" action="{{ url_for('work_delete', item_id=item.id) }}"><button class="btn btn-outline-danger js-confirm">删除作品</button></form>
+</section>
+{% endblock %}

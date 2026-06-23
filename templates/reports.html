@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>教学成果统计与导出</h1></div>
+<div class="stat-grid">
+{% for k, v in data.items() %}
+    <div class="stat-card"><span>{{ k }}</span><strong>{{ v }}</strong></div>
+{% endfor %}
+</div>
+<section class="panel mt-3">
+    <div class="panel-title">Excel 导出</div>
+    <div class="export-grid">
+        <a class="btn btn-outline-primary" href="{{ url_for('report_export', kind='resources') }}">导出课程资源清单</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('report_export', kind='experiments') }}">导出实验任务完成情况</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('report_export', kind='works') }}">导出学生作品列表</a>
+        <a class="btn btn-outline-primary" href="{{ url_for('report_export', kind='scores') }}">导出评价结果表</a>
+    </div>
+</section>
+{% endblock %}

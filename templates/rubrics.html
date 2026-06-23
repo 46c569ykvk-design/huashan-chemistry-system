@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>评价量表管理</h1></div>
+<section class="panel">
+<form method="post" class="row g-2 align-items-end">
+    <div class="col-md-3"><label class="form-label">量表名称</label><input class="form-control" name="rubric_name" value="课程综合评价量表" required></div>
+    <div class="col-md-3"><label class="form-label">评价维度</label><select class="form-select" name="dimension">{% for d in dimensions %}<option>{{ d }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label">满分</label><input class="form-control" type="number" name="max_score" value="10"></div>
+    <div class="col-md-3"><label class="form-label">说明</label><input class="form-control" name="description"></div>
+    <div class="col-md-1"><button class="btn btn-primary w-100">新增</button></div>
+</form>
+</section>
+<section class="panel mt-3 table-responsive">
+<table class="table"><thead><tr><th>量表</th><th>维度</th><th>满分</th><th>说明</th><th>创建人</th><th>操作</th></tr></thead><tbody>{% for r in rubrics %}<tr><td>{{ r.rubric_name }}</td><td>{{ r.dimension }}</td><td>{{ r.max_score }}</td><td>{{ r.description }}</td><td>{{ r.creator.real_name if r.creator else '' }}</td><td><form method="post" action="{{ url_for('rubric_delete', item_id=r.id) }}"><button class="btn btn-sm btn-outline-danger js-confirm">删除</button></form></td></tr>{% else %}<tr><td colspan="6">暂无量表。</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>实验数据记录与分析</h1></div>
+<section class="panel table-responsive">
+<table class="table align-middle">
+    <thead><tr><th>实验任务</th><th>学生</th><th>小组</th><th>数据分析</th><th>教师评分</th><th>提交时间</th><th>操作</th></tr></thead>
+    <tbody>
+    {% for item in records %}
+    <tr>
+        <td>{{ item.task.title }}</td><td>{{ item.student.real_name }}</td><td>{{ item.group_name }}</td>
+        <td>{{ item.data_analysis|truncate(60) }}</td><td>{{ item.score or '待评价' }}</td><td>{{ item.created_at|date }}</td>
+        <td>{% if current_user.role in ['admin','teacher'] %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('record_review', item_id=item.id) }}">批注评分</a>{% endif %}</td>
+    </tr>
+    {% else %}<tr><td colspan="7">暂无实验记录。</td></tr>{% endfor %}
+    </tbody>
+</table>
+</section>
+{% endblock %}

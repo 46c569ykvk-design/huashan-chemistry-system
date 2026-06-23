@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>{{ '编辑拓展资料' if item else '新增拓展资料' }}</h1></div>
+<section class="panel">
+<form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6"><label class="form-label">标题</label><input class="form-control" name="title" value="{{ item.title if item else '' }}" required></div>
+    <div class="col-md-3"><label class="form-label">资源类型</label><select class="form-select" name="resource_type"><option {% if item and item.resource_type=='视频链接' %}selected{% endif %}>视频链接</option><option {% if item and item.resource_type=='二维码资源' %}selected{% endif %}>二维码资源</option><option {% if item and item.resource_type=='拓展阅读' %}selected{% endif %}>拓展阅读</option></select></div>
+    <div class="col-md-3"><label class="form-label">关联模块</label><input class="form-control" name="related_module" value="{{ item.related_module if item else '' }}"></div>
+    <div class="col-md-8"><label class="form-label">视频或资料链接</label><input class="form-control" name="video_url" value="{{ item.video_url if item else '' }}"></div>
+    <div class="col-md-4"><label class="form-label">二维码图片</label><input class="form-control" type="file" name="qr_code"></div>
+    <div class="col-12"><label class="form-label">资源说明</label><textarea class="form-control" name="description" rows="5">{{ item.description if item else '' }}</textarea></div>
+    <div class="col-12"><button class="btn btn-primary">保存</button><a class="btn btn-outline-secondary" href="{{ url_for('videos') }}">返回</a></div>
+</form>
+</section>
+{% endblock %}

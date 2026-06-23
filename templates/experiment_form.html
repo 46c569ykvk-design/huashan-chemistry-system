@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>{{ '编辑实验任务' if item else '发布实验任务' }}</h1></div>
+<section class="panel">
+<form method="post" class="row g-3">
+    <div class="col-md-6"><label class="form-label">实验名称</label><input class="form-control" name="title" value="{{ item.title if item else '' }}" required></div>
+    <div class="col-md-4"><label class="form-label">实验主题</label><input class="form-control" name="theme" value="{{ item.theme if item else '' }}"></div>
+    <div class="col-md-2"><label class="form-label">状态</label><select class="form-select" name="status"><option value="published" {% if item and item.status=='published' %}selected{% endif %}>发布</option><option value="closed" {% if item and item.status=='closed' %}selected{% endif %}>关闭</option></select></div>
+    <div class="col-md-4"><label class="form-label">截止时间</label><input class="form-control" type="datetime-local" name="deadline" value="{{ item.deadline.strftime('%Y-%m-%dT%H:%M') if item and item.deadline else '' }}"></div>
+    <div class="col-12"><label class="form-label">实验目标</label><textarea class="form-control" name="objective" rows="3">{{ item.objective if item else '' }}</textarea></div>
+    <div class="col-12"><label class="form-label">实验原理</label><textarea class="form-control" name="principle" rows="4">{{ item.principle if item else '' }}</textarea></div>
+    <div class="col-md-6"><label class="form-label">实验材料</label><textarea class="form-control" name="materials" rows="5">{{ item.materials if item else '' }}</textarea></div>
+    <div class="col-md-6"><label class="form-label">实验步骤</label><textarea class="form-control" name="steps" rows="5">{{ item.steps if item else '' }}</textarea></div>
+    <div class="col-md-6"><label class="form-label">安全提示</label><textarea class="form-control" name="safety_notice" rows="4">{{ item.safety_notice if item else '' }}</textarea></div>
+    <div class="col-md-6"><label class="form-label">思考问题</label><textarea class="form-control" name="questions" rows="4">{{ item.questions if item else '' }}</textarea></div>
+    <div class="col-12"><label class="form-label">提交要求</label><textarea class="form-control" name="submit_requirement" rows="3">{{ item.submit_requirement if item else '' }}</textarea></div>
+    <div class="col-12"><button class="btn btn-primary">保存</button><a class="btn btn-outline-secondary" href="{{ url_for('experiments') }}">返回</a></div>
+</form>
+</section>
+{% endblock %}

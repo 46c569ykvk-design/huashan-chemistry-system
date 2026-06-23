@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head">
+    <h1>化学知识卡片</h1>
+    {% if current_user.role in ['admin','teacher'] %}<a class="btn btn-primary" href="{{ url_for('knowledge_add') }}">新增卡片</a>{% endif %}
+</div>
+<section class="panel"><form class="row g-2"><div class="col-md-10"><input class="form-control" name="q" value="{{ q }}" placeholder="按标题或关键词查询"></div><div class="col-md-2"><button class="btn btn-outline-primary w-100">查询</button></div></form></section>
+<section class="grid-list mt-3">
+{% for item in cards %}
+<article class="item-card">
+    <div class="tag">{{ item.chemistry_point or '化学知识' }}</div>
+    <h2><a href="{{ url_for('knowledge_detail', item_id=item.id) }}">{{ item.title }}</a></h2>
+    <p>{{ item.cultural_context }}</p>
+    <div class="meta">{{ item.keywords or '' }}</div>
+</article>
+{% else %}<div class="empty">暂无知识卡片。</div>{% endfor %}
+</section>
+{% endblock %}

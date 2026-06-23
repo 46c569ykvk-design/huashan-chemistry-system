@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head">
+    <h1>{{ item.title }}</h1>
+    <div class="actions">
+        <a class="btn btn-primary" href="{{ url_for('experiment_submit', item_id=item.id) }}">提交记录</a>
+        {% if current_user.role in ['admin','teacher'] %}<a class="btn btn-outline-primary" href="{{ url_for('experiment_edit', item_id=item.id) }}">编辑</a>{% endif %}
+    </div>
+</div>
+<section class="panel detail">
+    <div class="detail-grid">
+        <span>主题</span><strong>{{ item.theme }}</strong>
+        <span>发布教师</span><strong>{{ item.publisher.real_name if item.publisher else '-' }}</strong>
+        <span>发布时间</span><strong>{{ item.created_at|date }}</strong>
+        <span>截止时间</span><strong>{{ item.deadline|date if item.deadline else '-' }}</strong>
+    </div>
+    <hr>
+    <h2>实验目标</h2><p class="pre-line">{{ item.objective }}</p>
+    <h2>实验原理</h2><p class="pre-line">{{ item.principle }}</p>
+    <h2>实验材料</h2><p class="pre-line">{{ item.materials }}</p>
+    <h2>实验步骤</h2><p class="pre-line">{{ item.steps }}</p>
+    <h2>安全提示</h2><p class="pre-line">{{ item.safety_notice }}</p>
+    <h2>思考问题</h2><p class="pre-line">{{ item.questions }}</p>
+    <h2>提交要求</h2><p class="pre-line">{{ item.submit_requirement }}</p>
+    {% if current_user.role in ['admin','teacher'] %}<form method="post" action="{{ url_for('experiment_delete', item_id=item.id) }}"><button class="btn btn-outline-danger js-confirm">删除任务</button></form>{% endif %}
+</section>
+<section class="panel mt-3">
+    <div class="panel-title">提交记录</div>
+    <div class="table-responsive"><table class="table"><thead><tr><th>学生</th><th>小组</th><th>结论</th><th>分数</th><th>提交时间</th><th>操作</th></tr></thead><tbody>
+    {% for r in records %}
+    <tr><td>{{ r.student.real_name }}</td><td>{{ r.group_name }}</td><td>{{ r.conclusion|truncate(40) }}</td><td>{{ r.score or '-' }}</td><td>{{ r.created_at|date }}</td><td>{% if current_user.role in ['admin','teacher'] %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('record_review', item_id=r.id) }}">评价</a>{% endif %}</td></tr>
+    {% else %}<tr><td colspan="6">暂无提交。</td></tr>{% endfor %}
+    </tbody></table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>优秀作品展示</h1></div>
+<section class="grid-list">
+{% for item in works %}
+<article class="item-card showcase">
+    <div class="tag">{{ item.work_type }} · {{ item.score or 0 }}分</div>
+    <h2><a href="{{ url_for('work_detail', item_id=item.id) }}">{{ item.title }}</a></h2>
+    <p>{{ item.description }}</p>
+    <div class="meta">{{ item.student.real_name }} · {{ item.group_name or '' }}</div>
+</article>
+{% else %}<div class="empty">暂无优秀展示作品。</div>{% endfor %}
+</section>
+{% endblock %}

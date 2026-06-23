@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero role-hero">
+    <div>
+        <div class="eyebrow">
+            {% if current_user.role == 'student' %}Student Learning Portal{% elif current_user.role == 'teacher' %}Teacher Management Console{% else %}Administrator Console{% endif %}
+        </div>
+        <h1>{{ dashboard_title }}</h1>
+        <p>{{ dashboard_text }}</p>
+        <div class="hero-actions">
+            {% for action in quick_actions %}
+            <a class="btn btn-light btn-sm" href="{{ url_for(action.endpoint) }}">{{ action.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% if current_user.role == 'student' %}
+<section class="role-board student-board">
+    <div class="role-card focus">
+        <span>学生端任务</span>
+        <h2>先学资源，再做实验，最后提交作品</h2>
+        <p>这里不会出现用户管理、量表维护、报表导出等教师管理功能。</p>
+    </div>
+    <a class="role-card" href="{{ url_for('experiments') }}"><span>第一步</span><h2>查看实验任务</h2><p>阅读实验目标、原理、材料、步骤和安全提示。</p></a>
+    <a class="role-card" href="{{ url_for('records') }}"><span>第二步</span><h2>我的实验记录</h2><p>提交现象、原始数据、分析、结论和反思。</p></a>
+    <a class="role-card" href="{{ url_for('works') }}"><span>第三步</span><h2>我的作品与评价</h2><p>查看教师评分、评语和评价维度得分。</p></a>
+</section>
+{% elif current_user.role == 'teacher' %}
+<section class="role-board teacher-board">
+    <div class="role-card focus">
+        <span>教师端任务</span>
+        <h2>建设课程资源，发布实验任务，评价学生成果</h2>
+        <p>教师端突出新增、审核、评分、统计，和学生端的学习流程明显分开。</p>
+    </div>
+    <a class="role-card" href="{{ url_for('resource_add') }}"><span>课程建设</span><h2>新增课程资源</h2><p>上传花山岩画图片、学习单、课件、阅读资料等。</p></a>
+    <a class="role-card" href="{{ url_for('experiment_add') }}"><span>实验组织</span><h2>发布实验任务</h2><p>配置目标、原理、材料、步骤、安全提示和提交要求。</p></a>
+    <a class="role-card" href="{{ url_for('works') }}"><span>成果评价</span><h2>批改学生作品</h2><p>评分、写评语，并设置优秀作品展示。</p></a>
+</section>
+{% else %}
+<section class="role-board admin-board">
+    <div class="role-card focus">
+        <span>管理员端任务</span>
+        <h2>维护用户、数据、资源与系统配置</h2>
+        <p>管理员可以进入所有模块，承担账号、内容和系统级管理。</p>
+    </div>
+    <a class="role-card" href="{{ url_for('users') }}"><span>账号权限</span><h2>用户管理</h2><p>维护管理员、教师、学生账号与启停状态。</p></a>
+    <a class="role-card" href="{{ url_for('reports') }}"><span>成果材料</span><h2>统计导出</h2><p>导出资源清单、任务完成情况、作品列表和评价结果。</p></a>
+    <a class="role-card" href="{{ url_for('settings') }}"><span>系统配置</span><h2>基础设置</h2><p>维护学校名称、课程主题和联系方式。</p></a>
+</section>
+{% endif %}
+
+<div class="stat-grid">
+{% for name, value in stats.items() %}
+    <div class="stat-card"><span>{{ name }}</span><strong>{{ value }}</strong></div>
+{% endfor %}
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-7">
+        <section class="panel">
+            <div class="panel-title">
+                {% if current_user.role == 'student' %}我的学习进度图表{% elif current_user.role == 'teacher' %}教学管理数据图表{% else %}系统建设数据图表{% endif %}
+            </div>
+            <canvas id="dashboardChart" data-labels='{{ stats.keys()|list|json }}' data-values='{{ stats.values()|list|json }}' height="130"></canvas>
+        </section>
+    </div>
+    <div class="col-lg-5">
+        <section class="panel">
+            <div class="panel-title">{{ recent_left_title }}</div>
+            <ul class="clean-list">
+            {% for item in recent_left %}
+                {% if current_user.role == 'student' %}
+                <li><a href="{{ url_for('experiment_detail', item_id=item.task_id) }}">{{ item.task.title }}</a><span>{{ item.created_at|date }}</span></li>
+                {% else %}
+                <li><a href="{{ url_for('resource_detail', item_id=item.id) }}">{{ item.title }}</a><span>{{ item.created_at|date }}</span></li>
+                {% endif %}
+            {% else %}<li>暂无数据</li>{% endfor %}
+            </ul>
+            <div class="panel-title mt-4">{{ recent_right_title }}</div>
+            <ul class="clean-list">
+            {% for item in recent_right %}
+                {% if current_user.role == 'student' %}
+                <li><a href="{{ url_for('work_detail', item_id=item.id) }}">{{ item.title }}</a><span>{{ item.created_at|date }}</span></li>
+                {% else %}
+                <li><a href="{{ url_for('experiment_detail', item_id=item.id) }}">{{ item.title }}</a><span>{{ item.created_at|date }}</span></li>
+                {% endif %}
+            {% else %}<li>暂无数据</li>{% endfor %}
+            </ul>
+        </section>
+    </div>
+</div>
+{% endblock %}

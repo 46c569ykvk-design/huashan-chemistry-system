@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>{{ '编辑课程资源' if item else '新增课程资源' }}</h1></div>
+<section class="panel">
+    <form method="post" enctype="multipart/form-data" class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">资源标题</label>
+            <input class="form-control" name="title" value="{{ item.title if item else '' }}" required>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">资源分类</label>
+            <select class="form-select" name="category">
+                {% for c in categories %}<option {% if item and item.category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">资源类型</label>
+            <select class="form-select" name="resource_type">
+                <option value="local" {% if item and item.resource_type=='local' %}selected{% endif %}>本地文件</option>
+                <option value="external" {% if item and item.resource_type=='external' %}selected{% endif %}>外部链接</option>
+            </select>
+        </div>
+        <div class="col-md-4"><label class="form-label">关键词</label><input class="form-control" name="keywords" value="{{ item.keywords if item else '' }}"></div>
+        <div class="col-md-4"><label class="form-label">适用年级</label><input class="form-control" name="grade_level" value="{{ item.grade_level if item else '' }}"></div>
+        <div class="col-md-4"><label class="form-label">适用章节</label><input class="form-control" name="chapter" value="{{ item.chapter if item else '' }}"></div>
+        <div class="col-md-4"><label class="form-label">本地上传文件</label><input class="form-control" type="file" name="file"></div>
+        <div class="col-md-4"><label class="form-label">外部来源名称</label><input class="form-control" name="source_name" value="{{ item.source_name if item else '' }}"></div>
+        <div class="col-md-4"><label class="form-label">外部来源链接</label><input class="form-control" name="source_url" value="{{ item.source_url if item else '' }}"></div>
+        {% if item and item.file_path %}
+        <div class="col-12"><div class="form-text">当前本地文件：{{ item.file_path }}</div></div>
+        {% endif %}
+        <div class="col-md-3 d-flex align-items-end">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="is_recommended" {% if item and item.is_recommended %}checked{% endif %}>
+                <label class="form-check-label">推荐资源</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <label class="form-label">资源说明</label>
+            <textarea class="form-control" name="description" rows="5">{{ item.description if item else '' }}</textarea>
+        </div>
+        <div class="col-12">
+            <button class="btn btn-primary">保存</button>
+            <a class="btn btn-outline-secondary" href="{{ url_for('resources') }}">返回</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

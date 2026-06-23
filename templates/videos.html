@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head">
+    <h1>视频二维码与拓展资料</h1>
+    {% if current_user.role in ['admin','teacher'] %}<a class="btn btn-primary" href="{{ url_for('video_add') }}">新增拓展资料</a>{% endif %}
+</div>
+<section class="grid-list">
+{% for item in videos %}
+<article class="item-card">
+    <div class="tag">{{ item.resource_type or '拓展资料' }}</div>
+    <h2>{{ item.title }}</h2>
+    <p>{{ item.description }}</p>
+    <div class="meta">关联：{{ item.related_module or '-' }} · {{ item.created_at|date }}</div>
+    {% if item.video_url %}<a class="btn btn-sm btn-outline-primary" href="{{ url_for('video_open', item_id=item.id) }}">打开链接</a>{% endif %}
+    {% if item.qr_code_path %}<img class="qr-image" src="{{ url_for('uploaded_file', filename=item.qr_code_path) }}" alt="二维码">{% endif %}
+    {% if current_user.role in ['admin','teacher'] %}
+    <div class="mt-2"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('video_edit', item_id=item.id) }}">编辑</a>
+    <form class="d-inline" method="post" action="{{ url_for('video_delete', item_id=item.id) }}"><button class="btn btn-sm btn-outline-danger js-confirm">删除</button></form></div>
+    {% endif %}
+</article>
+{% else %}<div class="empty">暂无拓展资料。</div>{% endfor %}
+</section>
+{% endblock %}

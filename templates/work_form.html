@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>{{ '编辑学生作品' if item else '上传学生作品' }}</h1></div>
+<section class="panel">
+<form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6"><label class="form-label">作品标题</label><input class="form-control" name="title" value="{{ item.title if item else '' }}" required></div>
+    <div class="col-md-3"><label class="form-label">作品类型</label><select class="form-select" name="work_type">{% for t in work_types %}<option {% if item and item.work_type==t %}selected{% endif %}>{{ t }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label">关联实验任务</label><select class="form-select" name="task_id"><option value="">不关联</option>{% for task in tasks %}<option value="{{ task.id }}" {% if item and item.task_id==task.id %}selected{% endif %}>{{ task.title }}</option>{% endfor %}</select></div>
+    <div class="col-md-6"><label class="form-label">实验小组</label><input class="form-control" name="group_name" value="{{ item.group_name if item else '' }}"></div>
+    <div class="col-md-6"><label class="form-label">作品文件</label><input class="form-control" type="file" name="file"></div>
+    <div class="col-12"><label class="form-label">作品说明</label><textarea class="form-control" name="description" rows="5">{{ item.description if item else '' }}</textarea></div>
+    <div class="col-12"><button class="btn btn-primary">保存作品</button><a class="btn btn-outline-secondary" href="{{ url_for('works') }}">返回</a></div>
+</form>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="auth-shell">
+    <section class="auth-panel wide">
+        <div class="brand-mark">账号注册</div>
+        <h1>加入课程资源共建</h1>
+        <form method="post" class="row g-3 mt-2">
+            <div class="col-md-6"><label class="form-label">用户名</label><input class="form-control" name="username" required></div>
+            <div class="col-md-6"><label class="form-label">真实姓名</label><input class="form-control" name="real_name" required></div>
+            <div class="col-md-6"><label class="form-label">密码</label><input class="form-control" type="password" name="password" required></div>
+            <div class="col-md-6"><label class="form-label">角色</label><select class="form-select" name="role"><option value="student">学生</option><option value="teacher">教师</option></select></div>
+            <div class="col-md-6"><label class="form-label">班级</label><input class="form-control" name="class_name"></div>
+            <div class="col-md-6"><label class="form-label">邮箱</label><input class="form-control" name="email"></div>
+            <div class="col-12 d-flex gap-2">
+                <button class="btn btn-primary">注册</button>
+                <a class="btn btn-outline-secondary" href="{{ url_for('login') }}">返回登录</a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

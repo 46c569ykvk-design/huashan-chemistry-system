@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>{{ '编辑知识卡片' if item else '新增知识卡片' }}</h1></div>
+<section class="panel">
+<form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6"><label class="form-label">卡片标题</label><input class="form-control" name="title" value="{{ item.title if item else '' }}" required></div>
+    <div class="col-md-6"><label class="form-label">对应化学知识点</label><input class="form-control" name="chemistry_point" value="{{ item.chemistry_point if item else '' }}"></div>
+    <div class="col-md-6"><label class="form-label">关联实验</label><input class="form-control" name="related_experiment" value="{{ item.related_experiment if item else '' }}"></div>
+    <div class="col-md-3"><label class="form-label">关键词</label><input class="form-control" name="keywords" value="{{ item.keywords if item else '' }}"></div>
+    <div class="col-md-3"><label class="form-label">配图</label><input class="form-control" type="file" name="image"></div>
+    <div class="col-12"><label class="form-label">地方文化情境</label><textarea class="form-control" name="cultural_context" rows="3">{{ item.cultural_context if item else '' }}</textarea></div>
+    <div class="col-12"><label class="form-label">化学原理说明</label><textarea class="form-control" name="principle_explanation" rows="5">{{ item.principle_explanation if item else '' }}</textarea></div>
+    <div class="col-12"><label class="form-label">教学建议</label><textarea class="form-control" name="teaching_suggestion" rows="4">{{ item.teaching_suggestion if item else '' }}</textarea></div>
+    <div class="col-12"><button class="btn btn-primary">保存</button><a class="btn btn-outline-secondary" href="{{ url_for('knowledge') }}">返回</a></div>
+</form>
+</section>
+{% endblock %}

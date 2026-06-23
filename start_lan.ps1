@@ -1,0 +1,10 @@
+Write-Host "正在启动花山岩画化学课程系统..."
+Write-Host ""
+Write-Host "本机访问地址： http://127.0.0.1:5000"
+Write-Host "同一WiFi/局域网电脑访问：请先运行 ipconfig，找到 WLAN 的 IPv4 地址，然后访问 http://该IPv4地址:5000"
+Write-Host "例如： http://192.168.31.142:5000"
+Write-Host ""
+Write-Host "如果其他电脑无法打开，请检查 Windows 防火墙是否允许 TCP 5000 端口。"
+Write-Host "停止系统：在本窗口按 Ctrl + C"
+Write-Host ""
+.\.venv\Scripts\python.exe app.py

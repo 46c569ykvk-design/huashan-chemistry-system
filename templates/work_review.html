@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>学生作品评价</h1></div>
+<section class="panel">
+<form method="post" class="row g-3">
+    <div class="col-md-8"><h2>{{ item.title }}</h2><p>{{ item.student.real_name }} · {{ item.work_type }}</p></div>
+    <div class="col-md-2"><label class="form-label">总分</label><input class="form-control" type="number" min="0" max="100" step="0.5" name="score" value="{{ item.score or '' }}"></div>
+    <div class="col-md-2 d-flex align-items-end"><div class="form-check"><input class="form-check-input" type="checkbox" name="is_showcase" {% if item.is_showcase %}checked{% endif %}><label class="form-check-label">优秀展示</label></div></div>
+    <div class="col-12"><label class="form-label">教师总评</label><textarea class="form-control" name="teacher_comment" rows="3">{{ item.teacher_comment or '' }}</textarea></div>
+    <div class="col-12"><div class="panel-title">评价量表维度</div></div>
+    {% for r in rubrics %}
+    <div class="col-md-3"><label class="form-label">{{ r.dimension }} / {{ r.max_score }}</label><input class="form-control" type="number" min="0" max="{{ r.max_score }}" step="0.5" name="rubric_{{ r.id }}"></div>
+    <div class="col-md-9"><label class="form-label">{{ r.rubric_name }}评语</label><input class="form-control" name="comment_{{ r.id }}" placeholder="{{ r.description }}"></div>
+    {% else %}<div class="col-12">请先在评价量表中创建评价维度。</div>{% endfor %}
+    <div class="col-12"><button class="btn btn-primary">保存评价</button><a class="btn btn-outline-secondary" href="{{ url_for('works') }}">返回</a></div>
+</form>
+</section>
+{% endblock %}

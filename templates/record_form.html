@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>提交实验记录：{{ task.title }}</h1></div>
+<section class="panel">
+<form method="post" enctype="multipart/form-data" class="row g-3">
+    <div class="col-md-6"><label class="form-label">实验小组</label><input class="form-control" name="group_name" required></div>
+    <div class="col-md-6"><label class="form-label">上传图片</label><input class="form-control" type="file" name="image"></div>
+    <div class="col-md-6"><label class="form-label">实验现象</label><textarea class="form-control" name="phenomenon" rows="5"></textarea></div>
+    <div class="col-md-6"><label class="form-label">原始数据</label><textarea class="form-control" name="raw_data" rows="5" placeholder="可直接输入多组数字，系统会自动计算平均值和相对偏差"></textarea></div>
+    <div class="col-md-6"><label class="form-label">数据分析</label><textarea class="form-control" name="data_analysis" rows="5"></textarea></div>
+    <div class="col-md-6"><label class="form-label">误差分析</label><textarea class="form-control" name="error_analysis" rows="5"></textarea></div>
+    <div class="col-md-6"><label class="form-label">实验结论</label><textarea class="form-control" name="conclusion" rows="5"></textarea></div>
+    <div class="col-md-6"><label class="form-label">反思与改进</label><textarea class="form-control" name="reflection" rows="5"></textarea></div>
+    <div class="col-12"><button class="btn btn-primary">提交记录</button><a class="btn btn-outline-secondary" href="{{ url_for('experiments') }}">返回</a></div>
+</form>
+</section>
+{% endblock %}

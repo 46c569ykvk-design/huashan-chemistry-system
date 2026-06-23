@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head">
+    <h1>课程评价量表</h1>
+    <div class="actions">{% if current_user.role in ['admin','teacher'] %}<a class="btn btn-primary" href="{{ url_for('evaluation_rubrics') }}">管理量表</a>{% endif %}<a class="btn btn-outline-primary" href="{{ url_for('evaluation_statistics') }}">统计结果</a></div>
+</div>
+<div class="stat-grid">
+    <div class="stat-card"><span>评价量表数</span><strong>{{ rubrics }}</strong></div>
+    <div class="stat-card"><span>评价记录数</span><strong>{{ scores }}</strong></div>
+    <div class="stat-card"><span>维度平均分</span><strong>{{ '%.2f'|format(avg_score) }}</strong></div>
+</div>
+<section class="panel mt-3"><p>系统支持按照化学知识理解、实验探究能力、数据分析能力、文化理解能力、小组合作能力、作品表达能力、创新意识、安全规范意识等维度开展评价，并自动汇总统计结果。</p></section>
+{% endblock %}

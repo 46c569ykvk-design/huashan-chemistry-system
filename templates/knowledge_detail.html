@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head">
+    <h1>{{ item.title }}</h1>
+    {% if current_user.role in ['admin','teacher'] %}<a class="btn btn-outline-primary" href="{{ url_for('knowledge_edit', item_id=item.id) }}">编辑</a>{% endif %}
+</div>
+<section class="panel detail">
+    {% if item.image_path %}<img class="preview-image float-end ms-3" src="{{ url_for('uploaded_file', filename=item.image_path) }}" alt="知识卡片配图">{% endif %}
+    <div class="detail-grid">
+        <span>化学知识点</span><strong>{{ item.chemistry_point or '-' }}</strong>
+        <span>关联实验</span><strong>{{ item.related_experiment or '-' }}</strong>
+        <span>关键词</span><strong>{{ item.keywords or '-' }}</strong>
+        <span>创建时间</span><strong>{{ item.created_at|date }}</strong>
+    </div>
+    <hr>
+    <h2>地方文化情境</h2><p class="pre-line">{{ item.cultural_context }}</p>
+    <h2>化学原理说明</h2><p class="pre-line">{{ item.principle_explanation }}</p>
+    <h2>教学建议</h2><p class="pre-line">{{ item.teaching_suggestion }}</p>
+    {% if current_user.role in ['admin','teacher'] %}<form method="post" action="{{ url_for('knowledge_delete', item_id=item.id) }}"><button class="btn btn-outline-danger js-confirm">删除卡片</button></form>{% endif %}
+</section>
+{% endblock %}

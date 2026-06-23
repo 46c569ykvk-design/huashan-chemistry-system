@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>评价统计结果</h1></div>
+<section class="panel">
+    <canvas id="evaluationChart" data-labels='{{ rows|map(attribute="dimension")|list|json }}' data-values='{{ rows|map(attribute="avg_score")|list|json }}' height="120"></canvas>
+</section>
+<section class="panel mt-3 table-responsive">
+<table class="table"><thead><tr><th>评价维度</th><th>平均分</th><th>评价次数</th></tr></thead><tbody>{% for r in rows %}<tr><td>{{ r.dimension }}</td><td>{{ '%.2f'|format(r.avg_score or 0) }}</td><td>{{ r.count_score }}</td></tr>{% else %}<tr><td colspan="3">暂无统计数据。</td></tr>{% endfor %}</tbody></table>
+</section>
+{% endblock %}

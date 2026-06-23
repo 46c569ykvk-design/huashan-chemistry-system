@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-head"><h1>实验记录批注评分</h1></div>
+<section class="panel detail">
+    <h2>{{ item.task.title }}</h2>
+    <div class="detail-grid"><span>学生</span><strong>{{ item.student.real_name }}</strong><span>小组</span><strong>{{ item.group_name }}</strong><span>提交时间</span><strong>{{ item.created_at|date }}</strong><span>当前分数</span><strong>{{ item.score or '待评价' }}</strong></div>
+    <hr>
+    <h2>实验现象</h2><p class="pre-line">{{ item.phenomenon }}</p>
+    <h2>原始数据</h2><p class="pre-line">{{ item.raw_data }}</p>
+    <h2>数据分析</h2><p class="pre-line">{{ item.data_analysis }}</p>
+    <h2>误差分析</h2><p class="pre-line">{{ item.error_analysis }}</p>
+    <h2>实验结论</h2><p class="pre-line">{{ item.conclusion }}</p>
+    <h2>反思与改进</h2><p class="pre-line">{{ item.reflection }}</p>
+    {% if item.image_path %}<img class="preview-image" src="{{ url_for('uploaded_file', filename=item.image_path) }}" alt="实验图片">{% endif %}
+    <form method="post" class="row g-3 mt-2">
+        <div class="col-md-3"><label class="form-label">评分</label><input class="form-control" type="number" min="0" max="100" step="0.5" name="score" value="{{ item.score or '' }}"></div>
+        <div class="col-md-9"><label class="form-label">教师批注</label><textarea class="form-control" name="teacher_comment" rows="3">{{ item.teacher_comment or '' }}</textarea></div>
+        <div class="col-12"><button class="btn btn-primary">保存评价</button></div>
+    </form>
+</section>
+{% endblock %}
